@@ -390,7 +390,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].rating` | integer |  |
 | `results[].business` | object |  |
 | `results[].feedback` | object |  |
-| `results[].created_at` | object |  |
+| `results[].created_at` | null |  |
 | `results[].business_photos` | any[] |  |
 | `results[].business_videos` | any[] |  |
 | `results[].available_reactions[]` | object[] |  |
