@@ -16,9 +16,9 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Yelp Business API](#yelp-business-api) | `/v2/yelp/business` | 2 | Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. |
-| [Yelp Reviews API](#yelp-reviews-api) | `/v2/yelp/reviews` | 2 | Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. |
-| [Yelp Search API](#yelp-search-api) | `/v2/yelp/search` | 2 | Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags. |
+| [Yelp Business API](#yelp-business-api) | `/v2/yelp/business` | 200 | Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. |
+| [Yelp Reviews API](#yelp-reviews-api) | `/v2/yelp/reviews` | 200 | Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. |
+| [Yelp Search API](#yelp-search-api) | `/v2/yelp/search` | 200 | Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags. |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status.
 
-`GET | POST https://api.piloterr.com/v2/yelp/business` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/yelp/business` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -181,7 +181,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos.
 
-`GET | POST https://api.piloterr.com/v2/yelp/reviews` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/yelp/reviews` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -407,7 +407,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags.
 
-`GET | POST https://api.piloterr.com/v2/yelp/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/yelp/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -609,7 +609,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/yelp/business` **2**, `/v2/yelp/reviews` **2**, `/v2/yelp/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/yelp/business` **200**, `/v2/yelp/reviews` **200**, `/v2/yelp/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Yelp API return?
 
