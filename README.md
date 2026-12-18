@@ -10,7 +10,7 @@ The **Piloterr Yelp Scraper API** lets you extract public data from Yelp as **cl
 
 - **Yelp Business API** — Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status.
 - **Yelp Reviews API** — Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos.
-- **Yelp Search API** — Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags.
+- **Yelp Search API** — Search Yelp businesses from a search URL with keyword and location: paginated cards with ratings, reviews, categories, price range, photos and ad flags.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
@@ -18,7 +18,7 @@ Use it for price tracking, review and reputation monitoring, local market resear
 |---|---|---|---|
 | [Yelp Business API](#yelp-business-api) | `/v2/yelp/business` | 200 | Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. |
 | [Yelp Reviews API](#yelp-reviews-api) | `/v2/yelp/reviews` | 200 | Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. |
-| [Yelp Search API](#yelp-search-api) | `/v2/yelp/search` | 200 | Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags. |
+| [Yelp Search API](#yelp-search-api) | `/v2/yelp/search` | 200 | Search Yelp businesses from a search URL with keyword and location |
 
 ## Table of contents
 
@@ -405,7 +405,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Yelp Search API
 
-Search Yelp by keyword and location and retrieve paginated business cards with ratings, categories, photos, and sponsored flags.
+Search Yelp businesses from a search URL with keyword and location: paginated cards with ratings, reviews, categories, price range, photos and ad flags.
 
 `GET | POST https://api.piloterr.com/v2/yelp/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -596,6 +596,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
 - **One API key, hundreds of sources** — Yelp plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
+- **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
 ## FAQ
 
