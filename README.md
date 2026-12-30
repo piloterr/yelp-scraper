@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Yelp Scraper API by Piloterr – scrape Yelp data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=yelp-scraper"><img src="images/banner.png" alt="Yelp Scraper API by Piloterr – scrape Yelp data as JSON" width="100%"></a>
 </p>
 
 # Yelp Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=yelp-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Yelp Scraper API** lets you extract public data from Yelp as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Yelp Business API** — Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status.
-- **Yelp Reviews API** — Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos.
-- **Yelp Search API** — Search Yelp businesses from a search URL with keyword and location: paginated cards with ratings, reviews, categories, price range, photos and ad flags.
+- **Yelp Business API** — Get the phone, address, website, logo, weekly opening hours and claim status of a business from its Yelp page URL, for lead and listing data.
+- **Yelp Reviews API** — Get the customer reviews of a Yelp business page by page, with rating, text, author profile, reactions and photos, from its identifier or URL.
+- **Yelp Search API** — Get the business cards of a Yelp search results page: name, rating, review count, categories, price range, phone, photo, ad flag and pagination.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Yelp Business API](#yelp-business-api) | `/v2/yelp/business` | 200 | Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status. |
-| [Yelp Reviews API](#yelp-reviews-api) | `/v2/yelp/reviews` | 200 | Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos. |
-| [Yelp Search API](#yelp-search-api) | `/v2/yelp/search` | 200 | Search Yelp businesses from a search URL with keyword and location |
+| [Yelp Business API](#yelp-business-api) | `/v2/yelp/business` | 200 | Get the phone, address, website, logo, weekly opening hours and claim status of a business from its Yelp page URL, for lead and listing data. |
+| [Yelp Reviews API](#yelp-reviews-api) | `/v2/yelp/reviews` | 200 | Get the customer reviews of a Yelp business page by page, with rating, text, author profile, reactions and photos, from its identifier or URL. |
+| [Yelp Search API](#yelp-search-api) | `/v2/yelp/search` | 200 | Get the business cards of a Yelp search results page |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=yelp-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## Yelp Business API
 
-Fetch a Yelp business profile from a full business URL with phone, address, website, logo, hours, and claim status.
+Get the phone, address, website, logo, weekly opening hours and claim status of a business from its Yelp page URL, for lead and listing data.
 
 `GET | POST https://api.piloterr.com/v2/yelp/business` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,7 +58,7 @@ Fetch a Yelp business profile from a full business URL with phone, address, webs
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Yelp business URL. |
+| `query` | string | ✅ | Full URL of a Yelp business page. It must contain /biz/, such as a link value returned by Yelp Search. |
 
 ### Python example
 
@@ -160,13 +160,13 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `logo` | string |  |
-| `name` | string |  |
-| `phone` | string |  |
-| `address` | string |  |
-| `website` | string |  |
-| `open_hours` | object |  |
+| `url` | string | The business page URL you sent. |
+| `logo` | string | URL of the business logo; null when the page has none. |
+| `name` | string | Business name. |
+| `phone` | string | Phone number as displayed on the page; null when none is shown. |
+| `address` | string | Street address as displayed next to the directions link. |
+| `website` | string | External website as Yelp displays it, often a bare domain; null when none is shown. |
+| `open_hours` | object | Opening hours keyed by short day name (mon to sun); empty when the page lists none. |
 | `open_hours.fri` | string |  |
 | `open_hours.mon` | string |  |
 | `open_hours.sat` | string |  |
@@ -174,12 +174,12 @@ Example response from the API reference, abridged — real values depend on the 
 | `open_hours.thu` | string |  |
 | `open_hours.tue` | string |  |
 | `open_hours.wed` | string |  |
-| `business_id` | string |  |
-| `claim_status` | string |  |
+| `business_id` | string | Yelp identifier of the business. Yelp Reviews accepts it as query. |
+| `claim_status` | string | claimed or unclaimed, as labelled on the page; null when no label is found. |
 
 ## Yelp Reviews API
 
-Fetch paginated Yelp reviews for a business with rating, text, author profile, reactions, and attached photos or videos.
+Get the customer reviews of a Yelp business page by page, with rating, text, author profile, reactions and photos, from its identifier or URL.
 
 `GET | POST https://api.piloterr.com/v2/yelp/reviews` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -187,8 +187,8 @@ Fetch paginated Yelp reviews for a business with rating, text, author profile, r
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Yelp business ID / encid. |
-| `page` | number | — | Page number. Each page returns up to 10 reviews. Default: `1`. |
+| `query` | string | ✅ | Yelp business identifier (biz_id from Yelp Search or business_id from Yelp Business), or the full URL of the business page containing /biz/. Do not pass the URL slug alone. |
+| `page` | number | — | Page number, starting at 1. Each page holds up to 10 reviews. |
 
 ### Python example
 
@@ -361,7 +361,6 @@ Example response from the API reference, abridged — real values depend on the 
         {}
       ],
       "available_reactions": [
-        {},
         {}
       ]
     }
@@ -382,8 +381,8 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `results[]` | object[] |  |
+| `url` | string | Yelp page used for the business: the URL you sent, or an address built from the identifier. |
+| `results[]` | object[] | Reviews of the page: encid, text (full, language), rating, author, business, feedback, created_at, business_photos, business_videos and available_reactions. Vid |
 | `results[].text` | object |  |
 | `results[].encid` | string |  |
 | `results[].author` | object |  |
@@ -394,18 +393,18 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].business_photos` | any[] |  |
 | `results[].business_videos` | any[] |  |
 | `results[].available_reactions[]` | object[] |  |
-| `pagination` | object |  |
+| `pagination` | object | current, next, other_pages, total_pages, total_results and has_next_page. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.other_pages` | any[] |  |
 | `pagination.total_pages` | integer |  |
 | `pagination.has_next_page` | boolean |  |
 | `pagination.total_results` | integer |  |
-| `business_id` | string |  |
+| `business_id` | string | Yelp identifier of the business. |
 
 ## Yelp Search API
 
-Search Yelp businesses from a search URL with keyword and location: paginated cards with ratings, reviews, categories, price range, photos and ad flags.
+Get the business cards of a Yelp search results page: name, rating, review count, categories, price range, phone, photo, ad flag and pagination.
 
 `GET | POST https://api.piloterr.com/v2/yelp/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -413,7 +412,7 @@ Search Yelp businesses from a search URL with keyword and location: paginated ca
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Yelp search URL with `find_desc` and `find_loc` query parameters. |
+| `query` | string | ✅ | Full Yelp search URL with the find_desc and find_loc query parameters. |
 
 ### Python example
 
@@ -547,7 +546,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Business cards of the page: identifiers, name, link, rating, review count, categories, price range, phone, thumbnail and sponsored flag. |
 | `results[].link` | string |  |
 | `results[].name` | string |  |
 | `results[].alias` | string |  |
@@ -559,7 +558,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].categories` | string[] |  |
 | `results[].price_range` | string |  |
 | `results[].review_count` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | Current and next page, other page numbers, total pages, total results and whether there is a next page. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.other_pages` | integer[] |  |
@@ -594,7 +593,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Yelp plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Yelp plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=yelp-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -610,7 +609,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/yelp/business` **200**, `/v2/yelp/reviews` **200**, `/v2/yelp/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/yelp/business` **200**, `/v2/yelp/reviews` **200**, `/v2/yelp/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=yelp-scraper) for plans.
 
 ### What data does the Yelp API return?
 
@@ -653,20 +652,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=yelp-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=yelp-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=yelp-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=yelp-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Yelp is a trademark of its respective owner. This repository is not affiliated with or endorsed by Yelp. Examples are released under the MIT license.</sub>
